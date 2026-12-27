@@ -1,0 +1,26 @@
+# Netlify build settings. These override the settings in the Netlify UI.
+#
+# There is deliberately no `base`: depending on the site's age Netlify resolves
+# `publish` relative to the base or to the repository root, so everything here
+# is relative to the repository root.
+[build]
+  publish = "www/dist"
+  # The simulation is Rust compiled to WebAssembly. The build image has rustup
+  # but no toolchain, so install stable first; wasm-pack is downloaded as a
+  # prebuilt binary.
+  command = """
+    rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown \
+    && rustup default stable \
+    && sh scripts/install-wasm-pack.sh \
+    && cd www \
+    && npm ci \
+    && PATH=$HOME/.local/bin:$PATH npm run build
+  """
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

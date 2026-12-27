@@ -1,38 +1,34 @@
 {
   "name": "game-of-life-app",
-  "version": "0.1.0",
-  "description": "game of life implementation in typescript using wasm",
-  "main": "dist/bootstrap.js",
-  "scripts": {
-    "build": "webpack --config webpack.config.js --mode development",
-    "start": "webpack serve --mode development",
-    "lint": "eslint ."
-  },
+  "version": "2.0.0",
+  "description": "3D game of life in the browser, simulated in Rust compiled to WebAssembly",
+  "type": "module",
+  "private": true,
   "author": "Gerard Klijs <g.klijs@gmail.com>",
   "license": "(MIT OR Apache-2.0)",
-  "private": true,
-  "devDependencies": {
-    "@eslint/js": "^9.39.5",
-    "@types/three": "^0.137.0",
-    "copy-webpack-plugin": "^11.0.0",
-    "eslint": "^9.39.5",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-webpack-plugin": "^6.0.0",
-    "globals": "^17.13.0",
-    "prettier": "^1.15.2",
-    "serve-static": "^1.13.2",
-    "ts-loader": "^9.4.2",
-    "typescript": "^4.9.5",
-    "typescript-eslint": "^8.72.1",
-    "webpack": "^5.112.2",
-    "webpack-cli": "^5.0.1",
-    "webpack-dev-server": "^5.2.7"
-  },
-  "dependencies": {
-    "game-of-life-3d": "^1.1.0",
-    "three": "^0.137.0"
+  "scripts": {
+    "wasm": "wasm-pack build .. --target web --out-dir www/pkg --no-pack",
+    "dev": "npm run wasm && vite",
+    "build": "npm run wasm && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "format": "prettier --write ."
   },
   "engines": {
-    "node": ">=20.9.0"
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/three": "^0.188.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.6"
   }
 }
