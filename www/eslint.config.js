@@ -1,20 +1,13 @@
-const js = require("@eslint/js");
-const tseslint = require("typescript-eslint");
-const prettier = require("eslint-config-prettier");
-const globals = require("globals");
+import js from "@eslint/js";
+import prettier from "eslint-config-prettier";
+import globals from "globals";
+import tseslint from "typescript-eslint";
 
-module.exports = tseslint.config(
-  { ignores: ["dist/**", "build/**", "node_modules/**"] },
+export default tseslint.config(
+  { ignores: ["dist/**", "pkg/**", "node_modules/**"] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   prettier,
-  {
-    files: ["src/**/*.{js,ts}"],
-    languageOptions: { globals: globals.browser }
-  },
-  {
-    files: ["*.js"],
-    languageOptions: { globals: globals.node },
-    rules: { "@typescript-eslint/no-require-imports": "off" }
-  }
+  { files: ["src/**/*.ts"], languageOptions: { globals: globals.browser } },
+  { files: ["*.js", "*.ts"], languageOptions: { globals: globals.node } },
 );

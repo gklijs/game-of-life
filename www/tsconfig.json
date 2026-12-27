@@ -1,19 +1,17 @@
 {
   "compilerOptions": {
-    "outDir": "./build/",
-    "allowJs": true,
-    "checkJs": true,
-    "target": "es6",
-    "moduleResolution": "node",
-    "module": "commonjs",
-    "sourceMap": false,
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["vite/client"],
     "strict": true,
-    "lib": [
-      "es6",
-      "dom"
-    ]
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "noEmit": true
   },
-  "include": [
-    "./src/ts/index.ts"
-  ]
+  "include": ["src", "vite.config.ts"]
 }
