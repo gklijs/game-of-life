@@ -1,0 +1,10 @@
+# GitHub Actions versions only, checked monthly, in one grouped pull request.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      github-actions:
+        patterns: ["*"]
